@@ -7,7 +7,7 @@ describe('ProfileUtils', () => {
       const user = {
         username: 'RealWorld',
         bio: 'My happy life',
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         followedBy: [],
       };
       const id = 123;
@@ -16,7 +16,7 @@ describe('ProfileUtils', () => {
       const expected = {
         username: 'RealWorld',
         bio: 'My happy life',
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         following: false,
       };
 
@@ -29,7 +29,7 @@ describe('ProfileUtils', () => {
       const user = {
         username: 'RealWorld',
         bio: 'My happy life',
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         followedBy: [
           {
             id: 123,
@@ -42,7 +42,7 @@ describe('ProfileUtils', () => {
       const expected = {
         username: 'RealWorld',
         bio: 'My happy life',
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         following: true,
       };
 
@@ -55,7 +55,7 @@ describe('ProfileUtils', () => {
       const user = {
         username: 'RealWorld',
         bio: 'My happy life',
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         followedBy: [
           {
             username: 'NotRealWorld',
@@ -68,7 +68,7 @@ describe('ProfileUtils', () => {
       const expected = {
         username: 'RealWorld',
         bio: 'My happy life',
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         following: false,
       };
 

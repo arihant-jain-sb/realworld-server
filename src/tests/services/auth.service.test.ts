@@ -19,7 +19,7 @@ describe('AuthService', () => {
         email: 'realworld@me',
         password: '1234',
         bio: null,
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         token: '',
         demo: false,
       };
@@ -89,7 +89,7 @@ describe('AuthService', () => {
         email: 'realworld@me',
         password: '1234',
         bio: null,
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         token: '',
         demo: false,
       };
@@ -119,7 +119,7 @@ describe('AuthService', () => {
         email: 'realworld@me',
         password: hashedPassword,
         bio: null,
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         token: '',
         demo: false,
       };
@@ -185,7 +185,7 @@ describe('AuthService', () => {
         email: 'realworld@me',
         password: hashedPassword,
         bio: null,
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         token: '',
         demo: false,
       };
@@ -210,7 +210,7 @@ describe('AuthService', () => {
         email: 'realworld@me',
         password: '1234',
         bio: null,
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         token: '',
         demo: false,
       };
@@ -239,7 +239,7 @@ describe('AuthService', () => {
         email: 'realworld@me',
         password: '1234',
         bio: null,
-        image: null,
+        image: "https://api.realworld.io/images/smiley-cyrus.jpeg",
         token: '',
         demo: false,
       };

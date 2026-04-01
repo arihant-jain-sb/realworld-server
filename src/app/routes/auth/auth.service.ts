@@ -57,12 +57,13 @@ export const createUser = async (input: RegisterInput): Promise<RegisteredUser> 
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
+  if (!image) console.log('Default image URL used for user (create):', email || username);
   const user = await prisma.user.create({
     data: {
       username,
       email,
       password: hashedPassword,
-      ...(image ? { image } : {}),
+      image: image || "https://api.realworld.io/images/smiley-cyrus.jpeg",
       ...(bio ? { bio } : {}),
       ...(demo ? { demo } : {}),
     },
@@ -156,6 +157,7 @@ export const updateUser = async (userPayload: any, id: number) => {
     hashedPassword = await bcrypt.hash(password, 10);
   }
 
+  if (!image) console.log('Default image URL used for user (update):', email || username);
   const user = await prisma.user.update({
     where: {
       id: id,
@@ -164,7 +166,7 @@ export const updateUser = async (userPayload: any, id: number) => {
       ...(email ? { email } : {}),
       ...(username ? { username } : {}),
       ...(password ? { password: hashedPassword } : {}),
-      ...(image ? { image } : {}),
+      image: image || "https://api.realworld.io/images/smiley-cyrus.jpeg",
       ...(bio ? { bio } : {}),
     },
     select: {

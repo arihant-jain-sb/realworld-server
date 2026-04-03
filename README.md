@@ -72,3 +72,15 @@ Run the following command to:
 ```shell
 npm ci && npx prisma migrate deploy && node dist/api/main.js
 ```
+
+## API Documentation Note: Profile Image Fallback
+
+**Frontend Profile Image Fallback:**
+
+The frontend application uses the following default image URL whenever a user's `image` field is missing, null, undefined, or the image URL fails to load:
+
+```
+https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg
+```
+
+All user-related API responses (`User`, `Profile`, `Author`) may have an optional `image` field. Clients must handle cases where the image is missing, null, or an invalid URL. The backend is not required to provide a default image URL in responses, but this frontend behavior should be noted for all API consumers.

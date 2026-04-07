@@ -8,6 +8,23 @@
 
 ## Getting Started
 
+### API Contract: User and Profile Image Fields
+
+- The `image` field in both user and profile objects may be a valid URL, an empty string, or null.
+- Clients must handle cases where the image is missing or invalid by providing a fallback (e.g., showing the first character of the username).
+- Example response:
+
+```json
+{
+  "profile": {
+    "username": "johndoe",
+    "bio": "Hello!",
+    "image": null,
+    "following": false
+  }
+}
+```
+
 ### Prerequisites
 
 Run the following command to install dependencies:

@@ -71,8 +71,14 @@ router.get(
 router.post('/articles', auth.required, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const article = await createArticle(req.body.article, req.auth?.user?.id);
+    if (!article || !article.slug) {
+      return res.status(500).json({ errors: { submission: ["Article creation failed: missing slug."] } });
+    }
     res.status(201).json({ article });
   } catch (error) {
+    if (error.status && error.errors) {
+      return res.status(error.status).json({ errors: error.errors });
+    }
     next(error);
   }
 });
@@ -113,8 +119,14 @@ router.put(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const article = await updateArticle(req.body.article, req.params.slug, req.auth?.user?.id);
+      if (!article || !article.slug) {
+        return res.status(500).json({ errors: { submission: ["Article update failed: missing slug."] } });
+      }
       res.json({ article });
     } catch (error) {
+      if (error.status && error.errors) {
+        return res.status(error.status).json({ errors: error.errors });
+      }
       next(error);
     }
   },
